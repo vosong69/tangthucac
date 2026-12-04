@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tĩnh Tâm Các — Tổng Hợp Kiến Thức Tu Luyện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       [MỐC 1: BẢNG MÀU & PHÔNG CHỮ]
+       ===================================================================== */
+    :root {
+      --bg-main: #0D0E10;
+      --bg-card: #15171A;
+      --bg-elevated: #1A1D22;
+      --bg-hover: #20242A;
+      --border: #26292E;
+      --border-light: #353941;
+      --text-main: #E2DFD7;
+      --text-muted: #949188;
+      --accent: #C5A059;
+      --accent-dim: rgba(197, 160, 89, 0.14);
+      --danger: #D96B6B;
+      --font-size-article: 1.08rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Noto Serif', Georgia, serif;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Thanh tiến trình đọc bài */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      width: 0%;
+      z-index: 300;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Thanh đầu trang (Header) */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand-group { cursor: pointer; }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 0.15rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Nút bấm chung - dạng bo viên */
+    button, .btn-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.22s ease;
+    }
+
+    button:hover, .btn-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+    }
+
+    button.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Nút trạng thái tác giả */
+    .author-badge {
+      font-size: 0.78rem;
+      padding: 0.4rem 0.9rem;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .author-badge.unlocked {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Khung nội dung chính */
+    main {
+      max-width: 940px;
+      width: 100%;
+      margin: 2.2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* Thanh điều khiển (Tìm kiếm + Thanh chọn Trang) */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box { position: relative; width: 100%; }
+
+    .search-box input {
+      padding-left: 2.4rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* Thanh điều hướng các trang / mục */
+    .nav-tabs-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-btn {
+      font-weight: 500;
+      padding: 0.5rem 1.15rem;
+    }
+
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .add-page-btn {
+      border-style: dashed;
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .add-page-btn:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+    }
+
+    /* =====================================================================
+       GIAO DIỆN 1: CỬA SỔ CUỘN TIÊU ĐỀ CHỦ YẾU (KHI CHỌN "TẤT CẢ")
+       ===================================================================== */
+    .overview-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .window-titlebar {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .window-titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-light);
+    }
+
+    .window-dots span:first-child { background: var(--accent); }
+
+    .window-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .window-count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .scrollable-titles-box {
+      max-height: 430px;
+      overflow-y: auto;
+      padding: 0.5rem 0;
+    }
+
+    .scrollable-titles-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scrollable-titles-box::-webkit-scrollbar-track {
+      background: var(--bg-card);
+    }
+    .scrollable-titles-box::-webkit-scrollbar-thumb {
+      background: var(--border-light);
+      border-radius: 999px;
+    }
+    .scrollable-titles-box::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .title-row-item {
+      padding: 1.05rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .title-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .title-row-item:hover {
+      background: var(--bg-hover);
+      padding-left: 1.85rem;
+    }
+
+    .title-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .title-row-heading {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .title-row-item:hover .title-row-heading {
+      color: var(--accent);
+    }
+
+    .title-row-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .title-row-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       GIAO DIỆN 2: CỬA SỔ TRANG CHUYÊN MỤC RIÊNG BIỆT
+       ===================================================================== */
+    .page-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-window-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .page-kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .page-window-title {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .page-window-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      max-width: 62ch;
+    }
+
+    .page-articles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .article-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 1.65rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .article-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .meta span.muted {
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .article-card h2 {
+      font-size: 1.28rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .article-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Giao diện đọc chi tiết bài viết */
+    .hidden { display: none !important; }
+
+    .article-detail {
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .detail-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .reading-tools {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .reading-tools button {
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .article-detail h1 {
+      font-size: 2.05rem;
+      line-height: 1.35;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .article-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      margin: 1.75rem 0;
+    }
+
+    .article-content {
+      font-size: var(--font-size-article);
+      color: var(--text-main);
+    }
+
+    .article-content p { margin-bottom: 1.35rem; }
+
+    .article-content blockquote {
+      border-left: 2px solid var(--accent);
+      background: var(--bg-card);
+      padding: 1.1rem 1.4rem;
+      margin: 1.6rem 0;
+      font-style: italic;
+      color: #D2CEC4;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .article-actions {
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Khu vực bình luận */
+    .comments-section { margin-top: 3rem; }
+
+    .comments-section h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    input, textarea, select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      font-family: 'Noto Serif', serif;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .comment-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .comment-author { color: var(--accent); font-weight: 500; }
+    .comment-date { color: var(--text-muted); font-size: 0.75rem; }
+
+    /* Chân trang */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 1.5rem;
+      margin-top: 4.5rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    footer a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* Hộp thoại nổi (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-header h3 { color: var(--accent); font-size: 1.25rem; }
+
+    .helper-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: -0.4rem;
+    }
+
+    /* Khung thông tin tài khoản ngân hàng */
+    .bank-box {
+      background: #101113;
+      border: 1px solid var(--border);
+      padding: 1.4rem;
+      margin: 1.25rem 0;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* Danh sách thông tin liên hệ */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-row {
+      background: #101113;
+      border: 1px solid var(--border);
+      padding: 1rem 1.35rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-info { font-family: 'Inter', sans-serif; }
+
+    .contact-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .contact-btns { display: flex; gap: 0.5rem; }
+
+    /* Thông báo nhỏ góc dưới bên phải */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh tiến trình đọc bài -->
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- =====================================================================
+       [MỐC 2: THANH ĐẦU TRANG & NÚT CHỨC NĂNG]
+       ===================================================================== -->
+  <header>
+    <div class="brand-group" onclick="selectPage('Tất cả')">
+      <div class="brand">Tĩnh Tâm Các</div>
+      <div class="brand-sub">Tàng Kinh & Thực Hành Tu Luyện</div>
+    </div>
+    <div class="nav-actions">
+      <button id="btnAddArticleHeader" class="author-only hidden" onclick="openWriteModal()">+ Thêm Bài Viết</button>
+      <button onclick="openModal('contactModal')">Liên Hệ</button>
+      <button class="primary" onclick="openModal('donateModal')">Tùy Hỷ Hộ Trì</button>
+      <button id="authorToggleBtn" class="author-badge" onclick="toggleAuthorMode()" title="Dành riêng cho người biên soạn">🔒 Soạn Thảo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Khu vực điều khiển & hiển thị Trang -->
+    <section id="homeView">
+      <div class="toolbar">
+        <!-- Ô tìm kiếm theo từ khóa -->
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Tìm kiếm tiêu đề, pháp môn, kinh điển..." oninput="renderCurrentView()">
+        </div>
+
+        <!-- =====================================================================
+             [MỐC 3: THANH ĐIỀU KHIỂN CÁC TRANG & NÚT "+ THÊM TRANG" CHO TÁC GIẢ]
+             ===================================================================== -->
+        <div class="nav-tabs-bar">
+          <div class="filters" id="categoryFilters"></div>
+          <button id="btnAddPage" class="add-page-btn author-only hidden" onclick="openModal('addPageModal')">+ Thêm Trang</button>
+        </div>
+      </div>
+
+      <!-- Khung chứa cửa sổ tương ứng với mục đang chọn -->
+      <div id="viewContainer"></div>
+    </section>
+
+    <!-- Trang đọc chi tiết từng bài viết -->
+    <section id="detailView" class="article-detail hidden">
+      <div class="detail-top-bar">
+        <button onclick="backFromDetail()">← Quay lại trang trước</button>
+        <div class="reading-tools">
+          <button onclick="changeFontSize(-0.08)" title="Thu nhỏ chữ">A-</button>
+          <button onclick="changeFontSize(0.08)" title="Phóng to chữ">A+</button>
+          <button class="author-only hidden" onclick="editCurrentArticle()">Sửa bài</button>
+          <button class="danger author-only hidden" onclick="deleteCurrentArticle()">Xóa</button>
+        </div>
+      </div>
+
+      <div class="meta" id="detailMeta"></div>
+      <h1 id="detailTitle"></h1>
+      <div class="article-divider"></div>
+      <div class="article-content" id="detailContent"></div>
+
+      <div class="article-actions">
+        <button onclick="shareArticle()">Sao chép liên kết bài viết</button>
+        <button class="primary" onclick="openModal('donateModal')">Tùy hỷ ủng hộ người biên soạn</button>
+      </div>
+
+      <!-- Khu vực bình luận / đàm đạo của người đọc -->
+      <div class="comments-section">
+        <h3>Đàm Đạo & Chia Sẻ Góc Nhìn</h3>
+        <form class="comment-form" onsubmit="addComment(event)">
+          <input type="text" id="commentAuthor" placeholder="Đạo hiệu / Tên của bạn..." required>
+          <textarea id="commentText" rows="3" placeholder="Viết lời chia sẻ tĩnh tại..." required></textarea>
+          <button type="submit" style="align-self: flex-start;">Gửi lời đàm đạo</button>
+        </form>
+        <div id="commentList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       [MỐC 4: CHÂN TRANG (FOOTER)]
+       ===================================================================== -->
+  <footer>
+    <div>Tĩnh Tâm Các — Không Gian Lưu Trữ & Chia Sẻ Kiến Thức Tu Luyện</div>
+    <div class="footer-links">
+      <a href="tel:0364699714">Điện thoại: 0364699714</a>
+      <span>•</span>
+      <a href="mailto:vosong069@gmail.com">Email: vosong069@gmail.com</a>
+      <span>•</span>
+      <a href="javascript:void(0)" onclick="openModal('contactModal')">Thông tin liên hệ</a>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại Đăng nhập Quyền Soạn Thảo -->
+  <div id="authorLoginModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3>Xác Minh Quyền Tác Giả</h3>
+        <button onclick="closeModal('authorLoginModal')">✕</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+        Nhập mật khẩu người biên soạn để mở khóa nút <strong>+ Thêm Trang</strong> và các công cụ viết, sửa bài.
+      </p>
+      <form onsubmit="verifyAuthorPassword(event)" style="display:flex; flex-direction:column; gap:1rem;">
+        <input type="password" id="authorPasswordInput" placeholder="Nhập mật khẩu soạn thảo..." required>
+        <button type="submit" class="primary">Mở Khóa Quyền Soạn Thảo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Thêm Trang Mới -->
+  <div id="addPageModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Tạo Trang Chuyên Mục Mới</h3>
+        <button onclick="closeModal('addPageModal')">✕</button>
+      </div>
+      <form onsubmit="createNewPage(event)" style="display:flex; flex-direction:column; gap:1rem;">
+        <input type="text" id="newPageName" placeholder="Tên trang mới (VD: Thiền Hành, Đạo Đức Kinh...)" required>
+        <textarea id="newPageDesc" rows="3" placeholder="Lời giới thiệu ngắn cho cửa sổ trang này..." required></textarea>
+        <button type="submit" class="primary">Tạo Trang Trên Thanh Điều Khiển</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Thêm / Sửa bài viết -->
+  <div id="writeModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="writeModalTitle">Biên Soạn Bài Mới</h3>
+        <button onclick="closeModal('writeModal')">✕</button>
+      </div>
+      <form onsubmit="saveArticleForm(event)" style="display:flex; flex-direction:column; gap:1rem;">
+        <input type="hidden" id="editArticleId">
+        <input type="text" id="newTitle" placeholder="Tiêu đề bài viết..." required>
+        <select id="newCategory"></select>
+        <textarea id="newSummary" rows="2" placeholder="Tóm tắt ngắn gọn (1-2 câu)..." required></textarea>
+        <textarea id="newContent" rows="8" placeholder="Nội dung chi tiết..." required></textarea>
+        <div class="helper-note">Mẹo định dạng: Bắt đầu một đoạn bằng dấu &gt; để tạo khung trích dẫn kinh điển.</div>
+        <button type="submit" class="primary">Lưu vào Tàng Kinh Các</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Liên Hệ -->
+  <div id="contactModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Kết Nối & Đàm Đạo</h3>
+        <button onclick="closeModal('contactModal')">✕</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.94rem;">
+        Nếu bạn có thắc mắc về nội dung tu tập, muốn đóng góp tài liệu hoặc trao đổi riêng, xin liên hệ qua các kênh dưới đây:
+      </p>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="contact-info">
+            <div class="contact-label">Số điện thoại / Zalo</div>
+            <div class="contact-value" id="contactPhone">0364699714</div>
+          </div>
+          <div class="contact-btns">
+            <a class="btn-link" href="tel:0364699714">Gọi điện</a>
+            <button onclick="copyText('contactPhone', 'Đã sao chép số điện thoại')">Sao chép</button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-info">
+            <div class="contact-label">Hộp thư điện tử (Email)</div>
+            <div class="contact-value" id="contactEmail">vosong069@gmail.com</div>
+          </div>
+          <div class="contact-btns">
+            <a class="btn-link" href="mailto:vosong069@gmail.com">Gửi mail</a>
+            <button onclick="copyText('contactEmail', 'Đã sao chép địa chỉ email')">Sao chép</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Tùy Hỷ Hộ Trì (Chỉ hiển thị số tài khoản ngân hàng) -->
+  <div id="donateModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tùy Hỷ Hộ Trì</h3>
+        <button onclick="closeModal('donateModal')">✕</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.94rem;">
+        Mọi kiến thức tại đây đều được chia sẻ hoàn toàn miễn phí. Sự ủng hộ của bạn giúp duy trì không gian lưu trữ và biên soạn thêm nhiều tài liệu giá trị.
+      </p>
+      <div class="bank-box">
+        <div style="color: var(--text-muted);">Ngân hàng: <strong style="color: var(--text-main);" id="bankNameDisplay">MB Bank</strong></div>
+        <div style="color: var(--text-muted);">Chủ tài khoản: <strong style="color: var(--text-main);" id="bankOwnerDisplay">TRAN VU HUY</strong></div>
+        <div style="color: var(--text-muted);">Số tài khoản: <strong style="color: var(--accent);" id="bankAcc">18060109700</strong></div>
+      </div>
+      <button class="primary" style="width:100%;" onclick="copyText('bankAcc', 'Đã sao chép số tài khoản')">Sao chép số tài khoản</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =====================================================================
+       [MỐC 6: CẤU HÌNH MẬT KHẨU TÁC GIẢ & TÀI KHOẢN NGÂN HÀNG]
+       ===================================================================== */
+    const SITE_CONFIG = {
+      authorPassword: 'admin123',
+      bankCode: 'MB',
+      bankName: 'MB Bank',
+      accountNumber: '18060109700',
+      accountName: 'TRAN VU HUY',
+      transferNote: 'Tuy hy Tinh Tam Cac'
+    };
+
+    /* =====================================================================
+       [MỐC 7: CÁC TRANG CHUYÊN MỤC & BÀI VIẾT MẶC ĐỊNH]
+       ===================================================================== */
+    const defaultPages = [
+      {
+        name: 'Tâm Pháp',
+        description: 'Cửa sổ tổng hợp các phương pháp quán chiếu nội tâm, nhận diện vọng niệm và giữ tâm quân bình giữa đời sống.'
+      },
+      {
+        name: 'Tĩnh Tọa',
+        description: 'Hướng dẫn tư thế ngồi, điều hòa hơi thở và những lưu ý thực hành khi bước vào trạng thái nhập tĩnh.'
+      },
+      {
+        name: 'Khí Công & Dưỡng Sinh',
+        description: 'Các bài tập điều thân, điều tức, bồi bổ tinh - khí - thần giúp thân thể nhẹ nhàng, khí huyết lưu thông.'
+      },
+      {
+        name: 'Kinh Điển',
+        description: 'Trích lục, chú giải và chiêm nghiệm các đoạn kinh văn, trước tác cổ điển ứng dụng vào sự tu sửa hằng ngày.'
+      }
+    ];
+
+    const defaultArticles = [
+      {
+        id: 1,
+        category: 'Tâm Pháp',
+        date: '01/12/2026',
+        title: 'Quán Chiếu Vọng Niệm: Biết Rõ Mà Không Dính Mắc',
+        summary: 'Tâm pháp cốt lõi nằm ở chỗ phân biệt giữa việc nhận biết dòng suy nghĩ và việc bị cuốn theo dòng suy nghĩ đó.',
+        content: '> Biết mà không theo, thấy mà không khởi tâm phân biệt hơn thua, ấy là bước đầu của sự an định.\n\nTâm người tu học thường khởi lên vô số niệm tưởng: lúc nhớ chuyện cũ, lúc lo tính chuyện xa. Nếu vội vàng trách móc, tâm lại thêm một tầng xao động.\n\nHãy tập đứng ở vị trí người quan sát điềm tĩnh: niệm đến thì biết niệm đến, niệm đi thì biết niệm đi, như mây trôi qua bầu trời rộng mở.',
+        comments: [
+          { author: 'Vân Sơn', date: '01/12/2026', text: 'Hình ảnh mây trôi qua bầu trời luôn dễ nhớ và thực hành.' }
+        ]
+      },
+      {
+        id: 2,
+        category: 'Tĩnh Tọa',
+        date: '29/11/2026',
+        title: 'Nhập Tĩnh Căn Bản: Buông Bỏ Sự Gắng Gượng',
+        summary: 'Người mới tập tĩnh tọa thường mắc kẹt ở việc cố gắng ép tâm không suy nghĩ. Bài viết phân tích cách quan sát hơi thở tự nhiên.',
+        content: '> Tĩnh không phải là sự đè nén vọng niệm, mà là không chạy theo vọng niệm.\n\nKhi ngồi xuống, hãy giữ cột sống thẳng tự nhiên như cây tùng, hai vai thả lỏng. Đừng cố kiểm soát nhịp thở dài hay ngắn, chỉ cần biết rõ hơi thở đang đi vào và đi ra.\n\nMỗi khi tâm trí lang thang về quá khứ hay tương lai, nhẹ nhàng nhận biết điều đó và đưa sự chú ý trở lại vùng đan điền hoặc đầu mũi.',
+        comments: []
+      },
+      {
+        id: 3,
+        category: 'Khí Công & Dưỡng Sinh',
+        date: '26/11/2026',
+        title: 'Điều Thân, Điều Tức, Điều Tâm Trong Đời Sống Hằng Ngày',
+        summary: 'Ba trụ cột cơ bản giúp giữ gìn tinh - khí - thần ngay cả khi không ngồi trên bồ đoàn.',
+        content: 'Tu luyện không chỉ gói gọn trong một giờ công phu buổi sáng mà nằm ở sự tỉnh thức trong từng cử chỉ đi, đứng, nằm, ngồi.\n\n> Thân ngay thì khí thuận, khí thuận thì tâm an.\n\n1. Điều thân: Giữ thân thể ngay ngắn, tránh gù lưng hay căng cứng cơ bắp vô thức.\n2. Điều tức: Hơi thở sâu, đều, êm và dài giúp hệ thần kinh được dịu lại.\n3. Điều tâm: Giữ sự quân bình trước các biến động ngoại cảnh.',
+        comments: []
+      },
+      {
+        id: 4,
+        category: 'Kinh Điển',
+        date: '22/11/2026',
+        title: 'Lời Khuyên Giữ Gìn Sự Thanh Tịnh Trong Cổ Điển',
+        summary: 'Ghi chép và suy ngẫm ngắn về cách đọc kinh điển để ứng dụng vào đời sống thay vì chỉ tích lũy văn tự.',
+        content: '> Đọc sách cổ không nhằm phô bày chữ nghĩa, mà để soi rọi lại chính tâm mình.\n\nKhi tiếp xúc với kinh điển hoặc trước tác cổ nhân, điều quan trọng không phải là đọc thật nhiều trong một ngày, mà là dừng lại ở một câu thấm thía để chiêm nghiệm.\n\nHãy đặt câu hỏi: lời dạy này soi vào nếp nghĩ và cách ứng xử của ta hôm nay như thế nào?',
+        comments: []
+      }
+    ];
+
+    /* =====================================================================
+       [MỐC 8: QUẢN LÝ TRẠNG THÁI, PHÂN QUYỀN & HIỂN THỊ CỬA SỔ]
+       ===================================================================== */
+    let pages = JSON.parse(localStorage.getItem('tuLuyenPages_v4')) || defaultPages;
+    let articles = JSON.parse(localStorage.getItem('tuLuyenArticles_v4')) || defaultArticles;
+    let isAuthorMode = sessionStorage.getItem('tuLuyenAuthorMode') === 'true';
+    let currentCategory = 'Tất cả';
+    let currentArticleId = null;
+    let currentFontSize = 1.08;
+
+    function saveData() {
+      localStorage.setItem('tuLuyenPages_v4', JSON.stringify(pages));
+      localStorage.setItem('tuLuyenArticles_v4', JSON.stringify(articles));
+    }
+
+    function initBankInfo() {
+      document.getElementById('bankNameDisplay').textContent = SITE_CONFIG.bankName;
+      document.getElementById('bankOwnerDisplay').textContent = SITE_CONFIG.accountName;
+      document.getElementById('bankAcc').textContent = SITE_CONFIG.accountNumber;
+    }
+
+    function estimateReadTime(text) {
+      const words = text.trim().split(/\s+/).length;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      return `${mins} phút đọc`;
+    }
+
+    function formatArticleContent(rawText) {
+      return rawText
+        .split('\n\n')
+        .map(block => {
+          const trimmed = block.trim();
+          if (!trimmed) return '';
+          if (trimmed.startsWith('>')) {
+            return `<blockquote>${trimmed.replace(/^>\s*/, '')}</blockquote>`;
+          }
+          return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
+        })
+        .join('');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function updateAuthorUI() {
+      const authorElements = document.querySelectorAll('.author-only');
+      const toggleBtn = document.getElementById('authorToggleBtn');
+
+      if (isAuthorMode) {
+        authorElements.forEach(el => el.classList.remove('hidden'));
+        toggleBtn.textContent = '🔓 Đang Soạn Thảo';
+        toggleBtn.classList.add('unlocked');
+      } else {
+        authorElements.forEach(el => el.classList.add('hidden'));
+        toggleBtn.textContent = '🔒 Soạn Thảo';
+        toggleBtn.classList.remove('unlocked');
+      }
+    }
+
+    function toggleAuthorMode() {
+      if (isAuthorMode) {
+        isAuthorMode = false;
+        sessionStorage.removeItem('tuLuyenAuthorMode');
+        updateAuthorUI();
+        renderCurrentView();
+        showToast('Đã chuyển về chế độ Người Đọc');
+      } else {
+        document.getElementById('authorPasswordInput').value = '';
+        openModal('authorLoginModal');
+        setTimeout(() => document.getElementById('authorPasswordInput').focus(), 100);
+      }
+    }
+
+    function verifyAuthorPassword(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('authorPasswordInput').value;
+      if (inputPass === SITE_CONFIG.authorPassword) {
+        isAuthorMode = true;
+        sessionStorage.setItem('tuLuyenAuthorMode', 'true');
+        closeModal('authorLoginModal');
+        updateAuthorUI();
+        renderCurrentView();
+        showToast('Đã mở khóa quyền Tác Giả (+ Thêm Trang)');
+      } else {
+        showToast('Mật khẩu chưa chính xác');
+      }
+    }
+
+    function renderNavTabs() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.className = 'filter-btn' + (currentCategory === 'Tất cả' ? ' active' : '');
+      allBtn.textContent = 'Tất cả';
+      allBtn.onclick = () => selectPage('Tất cả');
+      container.appendChild(allBtn);
+
+      pages.forEach(page => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (currentCategory === page.name ? ' active' : '');
+        btn.textContent = page.name;
+        btn.onclick = () => selectPage(page.name);
+        container.appendChild(btn);
+      });
+
+      const selectEl = document.getElementById('newCategory');
+      selectEl.innerHTML = pages.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+    }
+
+    function selectPage(categoryName) {
+      currentCategory = categoryName;
+      currentArticleId = null;
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('readingProgress').style.width = '0%';
+      renderNavTabs();
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('viewContainer');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      if (currentCategory === 'Tất cả') {
+        const filtered = articles.filter(a => {
+          return !keyword ||
+            a.title.toLowerCase().includes(keyword) ||
+            a.summary.toLowerCase().includes(keyword) ||
+            a.category.toLowerCase().includes(keyword);
+        });
+
+        let listHtml = '';
+        if (!filtered.length) {
+          listHtml = '<div style="padding:2.5rem; text-align:center; color:var(--text-muted);">Không tìm thấy tiêu đề phù hợp.</div>';
+        } else {
+          listHtml = filtered.map(art => `
+            <div class="title-row-item" onclick="openArticle(${art.id})">
+              <div class="title-row-main">
+                <div class="title-row-heading">${art.title}</div>
+                <div class="title-row-sub">${art.summary}</div>
+              </div>
+              <span class="title-row-badge">${art.category}</span>
+            </div>
+          `).join('');
+        }
+
+        container.innerHTML = `
+          <div class="overview-window">
+            <div class="window-titlebar">
+              <div class="window-titlebar-left">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <span class="window-title">Mục Lục Tiêu Đề Chủ Yếu</span>
+              </div>
+              <span class="window-count">${filtered.length} bài viết • Cuộn để xem thêm</span>
+            </div>
+            <div class="scrollable-titles-box">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      } else {
+        const pageObj = pages.find(p => p.name === currentCategory) || {
+          name: currentCategory,
+          description: 'Không gian lưu trữ các bài viết thuộc chuyên mục này.'
+        };
+
+        const filtered = articles.filter(a => {
+          const matchCat = a.category === currentCategory;
+          const matchText = !keyword ||
+            a.title.toLowerCase().includes(keyword) ||
+            a.summary.toLowerCase().includes(keyword) ||
+            a.content.toLowerCase().includes(keyword);
+          return matchCat && matchText;
+        });
+
+        let cardsHtml = '';
+        if (!filtered.length) {
+          cardsHtml = '<p style="color:var(--text-muted); padding:1.5rem 0;">Trang này hiện chưa có nội dung nào.</p>';
+        } else {
+          cardsHtml = filtered.map(art => `
+            <div class="article-card" onclick="openArticle(${art.id})">
+              <div class="meta">
+                <span>${art.date || 'Mới cập nhật'}</span>
+                <span class="muted">• ${estimateReadTime(art.content)} • ${art.comments.length} đàm đạo</span>
+              </div>
+              <h2>${art.title}</h2>
+              <p>${art.summary}</p>
+            </div>
+          `).join('');
+        }
+
+        const authorQuickAction = isAuthorMode
+          ? `<button class="primary" onclick="openWriteModal(null, '${pageObj.name}')">+ Viết bài vào trang này</button>`
+          : '';
+
+        container.innerHTML = `
+          <div class="page-window">
+            <div class="page-window-header">
+              <div>
+                <div class="page-kicker">Trang Chuyên Mục • ${filtered.length} bài viết</div>
+                <h2 class="page-window-title">${pageObj.name}</h2>
+                <p class="page-window-desc">${pageObj.description}</p>
+              </div>
+              ${authorQuickAction}
+            </div>
+            <div class="page-articles-grid">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function createNewPage(e) {
+      e.preventDefault();
+      if (!isAuthorMode) return;
+
+      const name = document.getElementById('newPageName').value.trim();
+      const description = document.getElementById('newPageDesc').value.trim();
+
+      if (!name) return;
+      if (name.toLowerCase() === 'tất cả' || pages.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Tên trang này đã tồn tại');
+        return;
+      }
+
+      pages.push({ name, description });
+      saveData();
+      e.target.reset();
+      closeModal('addPageModal');
+      selectPage(name);
+      showToast(`Đã tạo trang mới: ${name}`);
+    }
+
+    function openArticle(id) {
+      currentArticleId = id;
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+
+      window.location.hash = `bai-viet-${id}`;
+      document.getElementById('detailMeta').innerHTML = `
+        <span>${art.category}</span>
+        <span class="muted">• ${art.date || 'Mới cập nhật'} • ${estimateReadTime(art.content)}</span>
+      `;
+      document.getElementById('detailTitle').textContent = art.title;
+      document.getElementById('detailContent').innerHTML = formatArticleContent(art.content);
+      renderComments(art.comments);
+
+      updateAuthorUI();
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      updateReadingProgress();
+    }
+
+    function backFromDetail() {
+      currentArticleId = null;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('readingProgress').style.width = '0%';
+      renderCurrentView();
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(1.4, Math.max(0.92, +(currentFontSize + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-size-article', currentFontSize + 'rem');
+    }
+
+    function renderComments(comments) {
+      const list = document.getElementById('commentList');
+      if (!comments.length) {
+        list.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Chưa có lời đàm đạo nào. Hãy là người đầu tiên chia sẻ.</p>';
+        return;
+      }
+      list.innerHTML = comments.map(c => `
+        <div class="comment-item">
+          <div class="comment-header">
+            <span class="comment-author">${c.author}</span>
+            <span class="comment-date">${c.date || ''}</span>
+          </div>
+          <div>${c.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const author = document.getElementById('commentAuthor').value.trim();
+      const text = document.getElementById('commentText').value.trim();
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art) return;
+
+      const today = new Date().toLocaleDateString('vi-VN');
+      art.comments.unshift({ author, text, date: today });
+      saveData();
+      renderComments(art.comments);
+      e.target.reset();
+      showToast('Đã đăng lời đàm đạo');
+    }
+
+    function openWriteModal(articleToEdit = null, defaultCat = null) {
+      if (!isAuthorMode) return;
+      renderNavTabs();
+
+      if (articleToEdit) {
+        document.getElementById('writeModalTitle').textContent = 'Hiệu Đính Bài Viết';
+        document.getElementById('editArticleId').value = articleToEdit.id;
+        document.getElementById('newTitle').value = articleToEdit.title;
+        document.getElementById('newCategory').value = articleToEdit.category;
+        document.getElementById('newSummary').value = articleToEdit.summary;
+        document.getElementById('newContent').value = articleToEdit.content;
+      } else {
+        document.getElementById('writeModalTitle').textContent = 'Biên Soạn Bài Mới';
+        document.getElementById('editArticleId').value = '';
+        document.getElementById('newTitle').value = '';
+        if (defaultCat) {
+          document.getElementById('newCategory').value = defaultCat;
+        } else if (currentCategory !== 'Tất cả') {
+          document.getElementById('newCategory').value = currentCategory;
+        }
+        document.getElementById('newSummary').value = '';
+        document.getElementById('newContent').value = '';
+      }
+      openModal('writeModal');
+    }
+
+    function editCurrentArticle() {
+      if (!isAuthorMode) return;
+      const art = articles.find(a => a.id === currentArticleId);
+      if (art) openWriteModal(art);
+    }
+
+    function deleteCurrentArticle() {
+      if (!isAuthorMode) return;
+      if (!confirm('Bạn có chắc muốn gỡ bỏ bài viết này khỏi Tàng Kinh Các?')) return;
+      articles = articles.filter(a => a.id !== currentArticleId);
+      saveData();
+      backFromDetail();
+      showToast('Đã xóa bài viết');
+    }
+
+    function saveArticleForm(e) {
+      e.preventDefault();
+      if (!isAuthorMode) return;
+
+      const editId = document.getElementById('editArticleId').value;
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value;
+      const summary = document.getElementById('newSummary').value.trim();
+      const content = document.getElementById('newContent').value.trim();
+
+      if (editId) {
+        const art = articles.find(a => a.id == editId);
+        if (art) {
+          art.title = title;
+          art.category = category;
+          art.summary = summary;
+          art.content = content;
+          saveData();
+          closeModal('writeModal');
+          openArticle(art.id);
+          showToast('Đã cập nhật nội dung bài viết');
+        }
+      } else {
+        const newArt = {
+          id: Date.now(),
+          date: new Date().toLocaleDateString('vi-VN'),
+          title,
+          category,
+          summary,
+          content,
+          comments: []
+        };
+        articles.unshift(newArt);
+        saveData();
+        closeModal('writeModal');
+        selectPage(category);
+        showToast('Đã thêm bài viết mới');
+      }
+    }
+
+    function shareArticle() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Đã sao chép liên kết bài viết');
+      }
+    }
+
+    function copyText(elementId, message) {
+      const text = document.getElementById(elementId).textContent.trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast(message);
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    });
+
+    function updateReadingProgress() {
+      if (document.getElementById('detailView').classList.contains('hidden')) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('readingProgress').style.width = percent + '%';
+    }
+    window.addEventListener('scroll', updateReadingProgress);
+
+    function checkInitialHash() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#bai-viet-')) {
+        const id = Number(hash.replace('#bai-viet-', ''));
+        if (articles.some(a => a.id === id)) {
+          openArticle(id);
+          return;
+        }
+      }
+      renderCurrentView();
+    }
+
+    initBankInfo();
+    updateAuthorUI();
+    renderNavTabs();
+    checkInitialHash();
+  </script>
+</body>
+</html>
